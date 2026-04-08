@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "RetailFlow POS",
+    "slug": "retailflow-pos",
+    "scheme": "retailflowpos",
+    "version": "1.0.0",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "android": {
+      "versionCode": 1,
+      "package": "com.retailflow.pos",
+      "permissions": [
+        "CAMERA"
+      ]
+    },
+    "ios": {
+      "buildNumber": "1",
+      "bundleIdentifier": "com.retailflow.pos",
+      "infoPlist": {
+        "NSCameraUsageDescription": "RetailFlow uses the camera to scan product barcodes for billing."
+      }
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow RetailFlow to access your camera for barcode scanning."
+        }
+      ]
+    ],
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}

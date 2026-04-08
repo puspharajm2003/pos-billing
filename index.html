@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RetailFlow POS Billing</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-card">
+          <div class="brand-badge">RF</div>
+          <div>
+            <p class="eyebrow">Premium Retail POS</p>
+            <h1>RetailFlow</h1>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-link active" data-view-target="posView">Billing Desk</button>
+          <button class="nav-link" data-view-target="catalogView">Products</button>
+          <button class="nav-link" data-view-target="historyView">Sales History</button>
+          <button class="nav-link" data-view-target="insightsView">Insights</button>
+        </nav>
+
+        <section class="sidebar-panel">
+          <p class="panel-title">Business Snapshot</p>
+          <div class="snapshot-list">
+            <article>
+              <span>Today Sales</span>
+              <strong id="todaySalesValue">Rs 0</strong>
+            </article>
+            <article>
+              <span>Orders</span>
+              <strong id="todayOrdersValue">0</strong>
+            </article>
+            <article>
+              <span>Inventory Items</span>
+              <strong id="inventoryCountValue">0</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="sidebar-panel">
+          <p class="panel-title">Receipt Tips</p>
+          <ul class="tips-list">
+            <li>Scan a barcode or type it manually and press Enter.</li>
+            <li>Use quick categories for fast billing at the counter.</li>
+            <li>Print a receipt right after checkout with one click.</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Billing App For Small & Medium Retail Shops</p>
+            <h2>Modern POS billing with barcode scan and receipt printing</h2>
+          </div>
+          <div class="topbar-actions">
+            <label class="field compact">
+              <span>Cashier</span>
+              <input id="cashierNameInput" type="text" placeholder="Front Desk" />
+            </label>
+            <button class="ghost-button" id="seedProductsButton">Reset Demo Data</button>
+          </div>
+        </header>
+
+        <section class="hero-grid">
+          <article class="hero-card hero-card-accent">
+            <p class="eyebrow">Realtime Revenue</p>
+            <h3 id="heroRevenueValue">Rs 0</h3>
+            <p>Track today's billing, fast-moving items, and counter performance in one place.</p>
+          </article>
+          <article class="hero-card">
+            <p class="eyebrow">Average Bill</p>
+            <h3 id="heroAverageBillValue">Rs 0</h3>
+            <p>Designed for kirana stores, mini marts, lifestyle outlets, and growing retail teams.</p>
+          </article>
+          <article class="hero-card">
+            <p class="eyebrow">Top Product</p>
+            <h3 id="heroTopProductValue">No sales yet</h3>
+            <p>Keep the checkout line moving with scanner-first billing and smart shortcuts.</p>
+          </article>
+        </section>
+
+        <section class="view active" id="posView">
+          <div class="content-grid">
+            <section class="panel panel-wide">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">POS Counter</p>
+                  <h3>Barcode Billing</h3>
+                </div>
+                <div class="panel-actions">
+                  <button class="soft-button" id="focusScannerButton">Focus Scanner</button>
+                  <button class="ghost-button" id="clearCartButton">Clear Cart</button>
+                </div>
+              </div>
+
+              <div class="scan-row">
+                <label class="field field-grow">
+                  <span>Scan Barcode</span>
+                  <input id="barcodeInput" type="text" placeholder="Scan or enter barcode and press Enter" autocomplete="off" />
+                </label>
+                <label class="field">
+                  <span>Search Products</span>
+                  <input id="productSearchInput" type="search" placeholder="Search by name or barcode" />
+                </label>
+              </div>
+
+              <div class="category-row" id="categoryFilters"></div>
+
+              <div class="product-grid" id="productGrid"></div>
+            </section>
+
+            <aside class="panel cart-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Active Bill</p>
+                  <h3>Current Receipt</h3>
+                </div>
+                <span class="pill" id="cartItemCount">0 items</span>
+              </div>
+
+              <div class="customer-grid">
+                <label class="field">
+                  <span>Customer Name</span>
+                  <input id="customerNameInput" type="text" placeholder="Walk-in customer" />
+                </label>
+                <label class="field">
+                  <span>Phone</span>
+                  <input id="customerPhoneInput" type="text" placeholder="+91" />
+                </label>
+              </div>
+
+              <div class="cart-list" id="cartList"></div>
+
+              <div class="bill-controls">
+                <label class="field">
+                  <span>Discount %</span>
+                  <input id="discountInput" type="number" min="0" max="100" step="0.5" value="0" />
+                </label>
+                <label class="field">
+                  <span>Tax %</span>
+                  <input id="taxInput" type="number" min="0" max="100" step="0.5" value="5" />
+                </label>
+                <label class="field">
+                  <span>Payment Mode</span>
+                  <select id="paymentMethodInput">
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Card">Card</option>
+                    <option value="Split">Split</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="summary-card">
+                <div class="summary-line">
+                  <span>Subtotal</span>
+                  <strong id="subtotalValue">Rs 0</strong>
+                </div>
+                <div class="summary-line">
+                  <span>Discount</span>
+                  <strong id="discountValue">Rs 0</strong>
+                </div>
+                <div class="summary-line">
+                  <span>Tax</span>
+                  <strong id="taxValue">Rs 0</strong>
+                </div>
+                <div class="summary-line total-line">
+                  <span>Grand Total</span>
+                  <strong id="grandTotalValue">Rs 0</strong>
+                </div>
+              </div>
+
+              <div class="checkout-actions">
+                <button class="primary-button" id="checkoutButton">Complete Sale</button>
+                <button class="ghost-button" id="printDraftButton">Print Draft Receipt</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="catalogView">
+          <div class="content-grid catalog-layout">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Inventory</p>
+                  <h3>Product Catalog</h3>
+                </div>
+              </div>
+              <div class="inventory-table-wrap">
+                <table class="inventory-table">
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>Barcode</th>
+                      <th>Price</th>
+                      <th>Stock</th>
+                      <th>Category</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventoryTableBody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Add / Update</p>
+                  <h3>Manage Products</h3>
+                </div>
+              </div>
+
+              <form class="product-form" id="productForm">
+                <label class="field">
+                  <span>Product Name</span>
+                  <input name="name" type="text" required placeholder="Premium Basmati Rice 5kg" />
+                </label>
+                <label class="field">
+                  <span>Barcode</span>
+                  <input name="barcode" type="text" required placeholder="8901234567890" />
+                </label>
+                <div class="form-split">
+                  <label class="field">
+                    <span>Price</span>
+                    <input name="price" type="number" min="0" step="0.01" required placeholder="499" />
+                  </label>
+                  <label class="field">
+                    <span>Stock</span>
+                    <input name="stock" type="number" min="0" step="1" required placeholder="32" />
+                  </label>
+                </div>
+                <label class="field">
+                  <span>Category</span>
+                  <input name="category" type="text" required placeholder="Grocery" />
+                </label>
+                <label class="field">
+                  <span>Description</span>
+                  <textarea name="description" rows="4" placeholder="Displayed on the product tile for staff reference."></textarea>
+                </label>
+                <button class="primary-button" type="submit">Save Product</button>
+              </form>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="historyView">
+          <div class="content-grid">
+            <section class="panel panel-wide">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Transactions</p>
+                  <h3>Recent Sales</h3>
+                </div>
+              </div>
+              <div class="sales-history" id="salesHistoryList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="insightsView">
+          <div class="content-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Counter Insights</p>
+                  <h3>Sales Analytics</h3>
+                </div>
+              </div>
+              <div class="analytics-list" id="analyticsList"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Low Stock</p>
+                  <h3>Restock Alerts</h3>
+                </div>
+              </div>
+              <div class="restock-list" id="restockList"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="receiptTemplate">
+      <div class="receipt-sheet">
+        <header class="receipt-header">
+          <h1>RetailFlow POS</h1>
+          <p>Modern Retail Billing Receipt</p>
+        </header>
+        <div class="receipt-meta">
+          <p><strong>Bill No:</strong> <span data-receipt="billId"></span></p>
+          <p><strong>Date:</strong> <span data-receipt="date"></span></p>
+          <p><strong>Cashier:</strong> <span data-receipt="cashier"></span></p>
+          <p><strong>Customer:</strong> <span data-receipt="customer"></span></p>
+          <p><strong>Phone:</strong> <span data-receipt="phone"></span></p>
+          <p><strong>Payment:</strong> <span data-receipt="payment"></span></p>
+        </div>
+        <table class="receipt-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Rate</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody data-receipt="items"></tbody>
+        </table>
+        <div class="receipt-summary">
+          <p><span>Subtotal</span><strong data-receipt="subtotal"></strong></p>
+          <p><span>Discount</span><strong data-receipt="discount"></strong></p>
+          <p><span>Tax</span><strong data-receipt="tax"></strong></p>
+          <p class="receipt-total"><span>Grand Total</span><strong data-receipt="grandTotal"></strong></p>
+        </div>
+        <footer class="receipt-footer">
+          <p>Thank you for shopping with us.</p>
+          <p>Barcode-ready billing for growing retail shops.</p>
+        </footer>
+      </div>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
